@@ -1,4 +1,4 @@
-#  Kavach: VAPT Agent (Hackathon first prize winner)
+#  Kavach: VAPT Agent (Hackathon  winner)
 > **Evidence-Driven AI Assistant for Authorised Penetration Testing**
 
 [![Go Version](https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat&logo=go)](https://golang.org)
