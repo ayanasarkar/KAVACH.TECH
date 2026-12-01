@@ -264,7 +264,71 @@ html.menu-open{overflow:hidden}
 .menu-open .dn a:hover{background:var(--rose);padding-left:38px;color:var(--cr);transition-delay:0s}
 .df{margin-top:auto;display:flex;gap:10px;padding:24px 28px 28px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.scrim,.dn a{transition:none!important}.dn a{opacity:1;transform:none}.menu-open .dh>img{animation:none}}
+/* logo reveal: the gate opens */
+html.intro-on{overflow:hidden}
+html.intro-on .hw,html.intro-on .up{animation-play-state:paused}
+#intro{position:fixed;inset:0;z-index:200;overflow:hidden}
+.gate{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l8 8h12v12l8 8-8 8v12H36l-8 8-8-8H8V40l-8-8 8-8V12h12z' fill='none' stroke='%23c29a4b' stroke-opacity='.15'/%3E%3C/svg%3E"),radial-gradient(120% 95% at var(--cx) 50%,#fffefd,#f2e7dc)}
+.gate::before{content:"";position:absolute;inset:22px;border:1px solid #c29a4b55;border-radius:8px}
+.gate.l{left:0;--cx:100%;box-shadow:1px 0 0 #c29a4b99;animation:gl .95s cubic-bezier(.76,0,.24,1) 2.7s forwards}
+.gate.r{right:0;--cx:0%;box-shadow:-1px 0 0 #c29a4b99;animation:gr .95s cubic-bezier(.76,0,.24,1) 2.7s forwards}
+@keyframes gl{to{transform:translateX(-102%)}}@keyframes gr{to{transform:translateX(102%)}}
+.ck{--d:min(120vh,160vw);position:absolute;top:50%;width:var(--d);height:var(--d);margin-top:calc(var(--d)/-2)}
+.l .ck{right:calc(var(--d)/-2)}.r .ck{left:calc(var(--d)/-2)}
+.ck svg{width:100%;height:100%;opacity:0;animation:ckin 1.2s ease .1s forwards,spin 90s linear infinite}
+@keyframes ckin{to{opacity:.3}}
+.core{position:absolute;left:50%;top:50%;width:200px;height:244px;margin:-122px 0 0 -100px;zoom:1.3;animation:cf .4s ease 2.45s forwards}
+@keyframes cf{to{opacity:0;transform:scale(1.05)}}
+.core>*{position:absolute}
+.rays2{left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:repeating-conic-gradient(var(--gd) 0 1.2deg,transparent 1.2deg 7.5deg);-webkit-mask:radial-gradient(closest-side,transparent 52%,#000 54%,#000 66%,transparent 100%);mask:radial-gradient(closest-side,transparent 52%,#000 54%,#000 66%,transparent 100%);opacity:0;animation:rin .9s cubic-bezier(.2,.7,.2,1) 1.3s forwards}
+@keyframes rin{from{opacity:0;transform:scale(.7) rotate(-20deg)}to{opacity:.8;transform:none}}
+.rp{left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;border:1.5px solid var(--gd);opacity:0;animation:rpl 1.5s cubic-bezier(.15,.55,.3,1) 1.65s}
+.rp:nth-of-type(2){animation-delay:1.8s}.rp:nth-of-type(3){animation-delay:1.95s}
+@keyframes rpl{0%{transform:scale(.7);opacity:.7}100%{transform:scale(4.6);opacity:0}}
+.dd{left:var(--x);top:var(--y);width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(#ffe7a8,#d9a43a 60%,transparent 72%);opacity:0;animation:dr2 2.4s ease-out var(--d) infinite}
+@keyframes dr2{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(-110px)}}
+.ar{left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--gd);stroke-width:3;stroke-linejoin:round}
+.ar path{stroke-dasharray:1;stroke-dashoffset:1;animation:dw .85s cubic-bezier(.5,0,.2,1) .2s forwards}
+@keyframes dw{to{stroke-dashoffset:0}}
+.arch2{inset:3px;border-radius:89px 89px 10px 10px;background:linear-gradient(#fff,var(--sk));overflow:hidden;display:grid;place-items:center;opacity:0;animation:fi .5s ease .9s forwards;box-shadow:0 24px 60px #8e1b2e26}
+@keyframes fi{to{opacity:1}}
+.lg{width:164px;aspect-ratio:678/547;margin-top:12px;clip-path:inset(0 100% 0 0);animation:rv .75s cubic-bezier(.5,0,.2,1) .85s forwards}
+@keyframes rv{to{clip-path:inset(0 0 0 0)}}
+.beam{top:0;bottom:0;left:0;width:3px;background:linear-gradient(transparent,#f3d98f,transparent);box-shadow:0 0 22px 6px #e6b45a99;opacity:0;animation:bm .75s cubic-bezier(.5,0,.2,1) .85s}
+@keyframes bm{0%{opacity:0;transform:translateX(15px)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(179px)}}
+.hud{inset:-70px;animation:hz .55s cubic-bezier(.2,.9,.3,1.2) 1.2s both}
+@keyframes hz{from{opacity:0;inset:-120px}to{opacity:1;inset:-26px}}
+.hud i{position:absolute;width:26px;height:26px;border:0 solid var(--cr)}
+.hud i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.hud i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}.hud i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.hud i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.stt{left:50%;top:calc(100% + 40px);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.chk{display:block;opacity:0;font:400 13px var(--sans);color:var(--t3);animation:fi .4s ease .35s forwards,fo .3s ease 1.6s forwards}
+.chk::after{content:"";animation:dt 1s steps(1) infinite}
+@keyframes dt{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@keyframes fo{to{opacity:0}}
+.lock{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:10px;opacity:0;transform:translate(-50%,0);animation:lk .5s cubic-bezier(.2,.9,.3,1.3) 1.65s forwards}
+@keyframes lk{from{opacity:0;transform:translate(-50%,8px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+.lock code{font:400 13px var(--mono);color:var(--t2)}
+.pbar{left:50%;top:calc(100% + 76px);width:140px;height:2px;margin-left:-70px;background:var(--ln);overflow:hidden;border-radius:2px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cr),var(--gd));transform:scaleX(0);transform-origin:0 50%;animation:pg 1.45s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes pg{to{transform:scaleX(1)}}
+.fly{position:absolute;opacity:0;aspect-ratio:2/1;pointer-events:none;animation:fly .85s cubic-bezier(.7,0,.2,1) 2.45s forwards}
+@keyframes fly{from{opacity:1;transform:none}to{opacity:1;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--fs,.4))}}
+.skip{position:absolute;right:24px;bottom:24px;z-index:3;font:500 13px/1 var(--sans);color:var(--t2);background:#fffc;border:1px solid var(--ln2);border-radius:999px;padding:9px 16px;cursor:pointer;opacity:0;animation:fi .5s ease .7s forwards,fo .3s ease 2.4s forwards}
+.skip:hover{border-color:var(--gd);color:var(--tx)}
 </style></head><body>
+<div id="intro" aria-hidden="true">
+  <div class="gate l"><div class="ck"></div></div><div class="gate r"><div class="ck"></div></div>
+  <div class="core">
+    <div class="rays2"></div><b class="rp"></b><b class="rp"></b><b class="rp"></b><i class="dd" style="--x:45%;--y:49%;--d:0.79s"></i><i class="dd" style="--x:10%;--y:39%;--d:1.64s"></i><i class="dd" style="--x:16%;--y:76%;--d:1.17s"></i><i class="dd" style="--x:68%;--y:57%;--d:0.07s"></i><i class="dd" style="--x:59%;--y:83%;--d:0.14s"></i><i class="dd" style="--x:15%;--y:100%;--d:0.85s"></i><i class="dd" style="--x:76%;--y:45%;--d:1.89s"></i><i class="dd" style="--x:84%;--y:104%;--d:1.90s"></i><i class="dd" style="--x:77%;--y:104%;--d:0.79s"></i><i class="dd" style="--x:32%;--y:35%;--d:1.11s"></i><i class="dd" style="--x:21%;--y:67%;--d:0.84s"></i><i class="dd" style="--x:73%;--y:45%;--d:1.14s"></i><i class="dd" style="--x:75%;--y:53%;--d:0.21s"></i><i class="dd" style="--x:77%;--y:54%;--d:0.74s"></i>
+    <svg class="ar" viewBox="0 0 184 224" preserveAspectRatio="none"><path pathLength="1" d="M1.5 222.5V92a90.5 90.5 0 0 1 181 0v130.5z" vector-effect="non-scaling-stroke"/></svg>
+    <div class="arch2"><img class="lg" src="media/kavach-logo.png" alt=""><i class="beam"></i></div>
+    <div class="hud"><i></i><i></i><i></i><i></i></div>
+    <div class="stt"><span class="chk">Checking scope</span><span class="lock"><b class="tag ok">Scope locked</b><code>127.0.0.0/30</code></span></div>
+    <div class="pbar"><i></i></div>
+  </div>
+  <img class="fly" src="media/kavach-emblem.png" alt="">
+  <button class="skip" type="button">Skip</button>
+</div>
 <div class="ann">A DataOps Innovation Hackathon 2026 project. Open source, built with the Go standard library only.<a href="https://github.com/ayanasarkar/KAVACH.TECH" target="_blank" rel="noopener">View on GitHub</a></div>
 <div class="wrap">
 <header class="top">
@@ -472,5 +536,18 @@ st.forEach((s,k)=>{s.addEventListener('click',()=>go(k));s.addEventListener('key
 how.addEventListener('pointerenter',()=>{how.classList.add('hold');clearTimeout(tm)});how.addEventListener('pointerleave',()=>{how.classList.remove('hold');go(cur)});
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){seen=true;go(0);o.disconnect()}},{threshold:.35}).observe(how);
 })();
+</script>
+<script>
+/* logo reveal: runs once per tab session, skipped for reduced motion */
+(()=>{const I=document.getElementById('intro');if(!I)return;const R=document.documentElement;
+let seen=0;try{seen=sessionStorage.getItem('kv-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){I.remove();return}
+const done=()=>{if(!I.isConnected)return;I.remove();R.classList.remove('intro-on');try{sessionStorage.setItem('kv-intro','1')}catch(e){}};
+R.classList.add('intro-on');
+const ck=document.querySelector('.chakra svg');if(ck)I.querySelectorAll('.ck').forEach(c=>c.innerHTML=ck.outerHTML);
+const lg=I.querySelector('.lg'),fl=I.querySelector('.fly'),nv=document.querySelector('.top .logo img');
+if(nv){const a=lg.getBoundingClientRect(),b=nv.getBoundingClientRect();fl.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px`;
+  I.style.setProperty('--fx',(b.left+b.width/2-a.left-a.width/2)+'px');I.style.setProperty('--fy',(b.top+b.height/2-a.top-a.width/4)+'px');I.style.setProperty('--fs',b.width/a.width)}
+setTimeout(()=>R.classList.remove('intro-on'),2700);setTimeout(done,3700);I.querySelector('.skip').addEventListener('click',done)})();
 </script>
 </body></html>
